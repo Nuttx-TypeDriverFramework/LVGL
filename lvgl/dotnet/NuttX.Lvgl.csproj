@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>NuttX.Lvgl</RootNamespace>
+    <AssemblyName>NuttX.Lvgl</AssemblyName>
+    <PackageId>NuttX.Lvgl</PackageId>
+    <Version>1.0.0</Version>
+    <Description>NativeAOT-compatible C# bindings and XML UI Source Generator for LVGL v9 on NuttX.</Description>
+    <DefineConstants Condition="'$(NuttXHostTest)' == 'true'">$(DefineConstants);NUTTX_HOST_TEST</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NuttX.Lvgl.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\generator\NuttX.Lvgl.XmlGen.csproj"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="buildTransitive\NuttX.Lvgl.props" Pack="true" PackagePath="buildTransitive\NuttX.Lvgl.props" />
+    <None Include="buildTransitive\NuttX.Lvgl.props" Pack="true" PackagePath="build\NuttX.Lvgl.props" />
+    <None Include="..\generator\bin\$(Configuration)\netstandard2.0\NuttX.Lvgl.XmlGen.dll"
+          Pack="true"
+          PackagePath="analyzers\dotnet\cs"
+          Visible="false" />
+  </ItemGroup>
+</Project>

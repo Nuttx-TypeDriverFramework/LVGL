@@ -1,0 +1,15 @@
+<screen name="SampleScreen" namespace="NuttX.Lvgl.Tests.Generated" width="100%" height="100%" bg_color="#101820" bg_opa="255" pad_all="12" flex_flow="column">
+  <lv_label name="TitleLabel" text="NuttX LVGL Demo" text_color="#FFFFFF" font_size="24" align="top_mid" y="8" />
+  <lv_button name="ActionButton" width="160" height="44" radius="8" bg_color="#1E88E5" border_width="1" border_color="#90CAF9">
+    <lv_label name="ActionButtonLabel" text="Start" align="center" />
+  </lv_button>
+  <lv_slider name="VolumeSlider" width="80%" min_value="0" max_value="100" value="42" />
+  <lv_bar name="ProgressBar" width="80%" height="16" min_value="0" max_value="100" value="75" />
+  <lv_switch name="PowerSwitch" checked="true" />
+  <lv_checkbox name="AgreeCheck" text="Enable telemetry" checked="false" />
+  <lv_arc name="GaugeArc" width="120" height="120" min_value="0" max_value="360" value="180" />
+  <lv_textarea name="NoteInput" width="220" height="60" text="Ready" placeholder_text="Enter note..." />
+  <lv_dropdown name="ModeDropdown" options="Low\nMedium\nHigh" />
+  <lv_roller name="OptionRoller" options="Alpha\nBeta\nGamma" />
+  <lv_spinner name="LoadingSpinner" width="48" height="48" />
+</screen>
