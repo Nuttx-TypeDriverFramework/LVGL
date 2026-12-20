@@ -1,0 +1,7 @@
+{
+  "id": "LVGL.lvgl",
+  "kind": "service",
+  "version": "9.6.1",
+  "displayName": "LVGL Graphics Library",
+  "description": "LVGL v9.6.1 embedded graphics library with typed display and touch input port."
+}

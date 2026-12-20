@@ -1,0 +1,6 @@
+{
+  "displayName": "LVGL Graphics Library Module",
+  "modules": [
+    "lvgl"
+  ]
+}
