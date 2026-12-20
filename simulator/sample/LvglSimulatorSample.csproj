@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>LvglSimulatorSample</RootNamespace>
+    <AssemblyName>LvglSimulatorSample</AssemblyName>
+  </PropertyGroup>
+
+  <Import Project="..\..\lvgl\dotnet\buildTransitive\NuttX.Lvgl.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\lvgl\dotnet\NuttX.Lvgl.csproj" />
+    <ProjectReference Include="..\..\lvgl\generator\NuttX.Lvgl.XmlGen.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\dotnet\NuttX.Lvgl.Simulator.csproj" />
+  </ItemGroup>
+</Project>

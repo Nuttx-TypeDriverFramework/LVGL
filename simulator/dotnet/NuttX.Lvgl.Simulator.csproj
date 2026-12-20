@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>NuttX.Lvgl.Simulator</RootNamespace>
+    <AssemblyName>NuttX.Lvgl.Simulator</AssemblyName>
+    <PackageId>NuttX.Lvgl.Simulator</PackageId>
+    <Version>1.0.0</Version>
+    <Description>PC Simulator host wrapper for NuttX.Lvgl (Win32 / SDL2 / Headless).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\lvgl\dotnet\NuttX.Lvgl.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <_SimNativeBuildDir>$(MSBuildThisFileDirectory)..\native\build</_SimNativeBuildDir>
+    <LvglSimulatorNativeWin Condition="'$(LvglSimulatorNativeWin)' == '' and Exists('$(_SimNativeBuildDir)\lvgl_dotnet_host.dll')">$(_SimNativeBuildDir)\lvgl_dotnet_host.dll</LvglSimulatorNativeWin>
+    <LvglSimulatorNativeWin Condition="'$(LvglSimulatorNativeWin)' == '' and Exists('$(_SimNativeBuildDir)\Release\lvgl_dotnet_host.dll')">$(_SimNativeBuildDir)\Release\lvgl_dotnet_host.dll</LvglSimulatorNativeWin>
+    <LvglSimulatorNativeWin Condition="'$(LvglSimulatorNativeWin)' == '' and Exists('$(_SimNativeBuildDir)\Debug\lvgl_dotnet_host.dll')">$(_SimNativeBuildDir)\Debug\lvgl_dotnet_host.dll</LvglSimulatorNativeWin>
+    <LvglSimulatorNativeLinux Condition="'$(LvglSimulatorNativeLinux)' == '' and Exists('$(_SimNativeBuildDir)/liblvgl_dotnet_host.so')">$(_SimNativeBuildDir)/liblvgl_dotnet_host.so</LvglSimulatorNativeLinux>
+    <LvglSimulatorNativeMac Condition="'$(LvglSimulatorNativeMac)' == '' and Exists('$(_SimNativeBuildDir)/liblvgl_dotnet_host.dylib')">$(_SimNativeBuildDir)/liblvgl_dotnet_host.dylib</LvglSimulatorNativeMac>
+  </PropertyGroup>
+
+  <ItemGroup Condition="Exists('$(LvglSimulatorNativeWin)')">
+    <Content Include="$(LvglSimulatorNativeWin)"
+             Link="lvgl_dotnet_host.dll"
+             CopyToOutputDirectory="PreserveNewest"
+             Pack="true"
+             PackagePath="runtimes\win-x64\native\lvgl_dotnet_host.dll" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(LvglSimulatorNativeLinux)')">
+    <Content Include="$(LvglSimulatorNativeLinux)"
+             Link="liblvgl_dotnet_host.so"
+             CopyToOutputDirectory="PreserveNewest"
+             Pack="true"
+             PackagePath="runtimes/linux-x64/native/liblvgl_dotnet_host.so" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(LvglSimulatorNativeMac)')">
+    <Content Include="$(LvglSimulatorNativeMac)"
+             Link="liblvgl_dotnet_host.dylib"
+             CopyToOutputDirectory="PreserveNewest"
+             Pack="true"
+             PackagePath="runtimes/osx-arm64/native/liblvgl_dotnet_host.dylib" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<screen name="DemoScreen" namespace="LvglSimulatorSample.UI" width="100%" height="100%" bg_color="#0F172A" bg_opa="255" pad_all="24" pad_row="18" flex_flow="column">
+  <lv_label name="TitleLabel" text="NuttX LVGL PC Simulator Demo" text_color="#F8FAFC" font_size="24" />
+  <lv_label name="StatusLabel" text="Clicks: 0 | Brightness: 50% | Power: ON" text_color="#94A3B8" font_size="16" />
+  <lv_button name="CountButton" width="220" height="48" radius="10" bg_color="#2563EB" border_width="1" border_color="#60A5FA">
+    <lv_label name="CountButtonLabel" text="Click Me (0)" text_color="#FFFFFF" font_size="16" align="center" />
+  </lv_button>
+  <lv_slider name="BrightnessSlider" width="80%" min_value="0" max_value="100" value="50" />
+  <lv_bar name="BrightnessBar" width="80%" height="18" min_value="0" max_value="100" value="50" />
+  <lv_switch name="PowerSwitch" checked="true" />
+</screen>

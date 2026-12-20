@@ -16,6 +16,7 @@ list(FILTER LVGL_UPSTREAM_SRCS EXCLUDE REGEX "/src/draw/sw/blend/(arm2d|helium|n
 
 set(LVGL_PORT_SRCS
   "${CMAKE_CURRENT_SOURCE_DIR}/native/src/lv_typed_port.c"
+  "${CMAKE_CURRENT_SOURCE_DIR}/native/src/lv_csharp_port_nuttx.c"
   "${CMAKE_CURRENT_SOURCE_DIR}/native/src/lv_csharp_shim.c")
 
 # Keep upstream LVGL warning-tolerant while enforcing strict warnings on our port.
