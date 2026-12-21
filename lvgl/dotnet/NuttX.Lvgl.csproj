@@ -12,8 +12,9 @@
     <RootNamespace>NuttX.Lvgl</RootNamespace>
     <AssemblyName>NuttX.Lvgl</AssemblyName>
     <PackageId>NuttX.Lvgl</PackageId>
-    <Version>1.0.0</Version>
+    <Version>9.6.1</Version>
     <Description>NativeAOT-compatible C# bindings and XML UI Source Generator for LVGL v9 on NuttX.</Description>
+    <PackageTags>nuttx-sdk;kind-dotnet-lib</PackageTags>
     <DefineConstants Condition="'$(NuttXHostTest)' == 'true'">$(DefineConstants);NUTTX_HOST_TEST</DefineConstants>
   </PropertyGroup>
 
