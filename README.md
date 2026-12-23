@@ -6,10 +6,10 @@
 
 ```text
 modules/LVGL/
-├── csconfig-package.json
+├── package.icspkg
 ├── README.md
 └── lvgl/
-    ├── module.json                       # 模块声明（id: LVGL.lvgl, kind: service）
+    ├── module.icsmod                     # 模块声明（id: LVGL.lvgl, kind: service）
     ├── CSConfig.cs                       # CONFIG_LVGL / CONFIG_LVGL_DEMO / CONFIG_LVGL_MEM_SIZE_KB
     ├── CMakeLists.txt                    # 静态库 LVGL::lvgl 与 NSH Demo 注册
     ├── native/
@@ -31,7 +31,7 @@ modules/LVGL/
 
 ## 构建与运行
 
-1. 在板级 `module.json` 的 `depends` 中加入 `"LVGL.lvgl"`，并在板级 `.csconfig` 中开启 `CONFIG_LVGL` 与 `CONFIG_LVGL_DEMO`。
+1. 在板级 `module.icsmod` 的 `depends` 中加入 `"LVGL.lvgl"`，并在板级 `.csconfig` 中开启 `CONFIG_LVGL` 与 `CONFIG_LVGL_DEMO`。
 2. 配置并交叉编译（以 `ics-stm32h743xi` 为例）：
 
 ```bash
